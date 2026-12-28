@@ -3,14 +3,14 @@ description: A three-step morning briefing agent that runs for $0 on GitHub Acti
 steps:
   - id: gather
     name: Gather today's focus areas
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: focus_areas
     prompt: |
       List the five most important focus areas for an indie software maker
       building AI products today. Be specific and practical. One line each.
   - id: prioritise
     name: Prioritise the focus areas
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: priorities
     prompt: |
       Here are today's focus areas:
@@ -21,7 +21,7 @@ steps:
       concrete first action that takes under 30 minutes.
   - id: briefing
     name: Write the final briefing
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: briefing
     prompt: |
       Turn these priorities into a short, motivating morning briefing

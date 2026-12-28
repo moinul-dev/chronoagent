@@ -8,7 +8,7 @@ One small ``httpx`` client, three free-tier providers, zero heavy SDKs:
 
 Pick a provider by prefixing the model in ``agent.yaml``::
 
-    model: gemini-2.0-flash                  # Gemini (default)
+    model: gemini-3.5-flash-lite                  # Gemini (default)
     model: openrouter:meta-llama/llama-3.3-70b-instruct:free
     model: groq:llama-3.3-70b-versatile
 
@@ -31,7 +31,9 @@ GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 OPENROUTER_BASE = "https://openrouter.ai/api/v1"
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
-DEFAULT_MODEL = "gemini-2.0-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+# If Google retires a model (HTTP 404), walk this chain instead of failing.
+GEMINI_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-3.1-flash-lite")
 TIMEOUT_SECONDS = 120.0
 
 
@@ -102,11 +104,16 @@ def _raise_for_status(response: httpx.Response, provider: str) -> None:
 
 def _call_gemini(model: str, prompt: str, api_key: str,
                  client: httpx.Client) -> str:
-    response = client.post(
-        f"{GEMINI_BASE}/models/{model}:generateContent",
-        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-        json={"contents": [{"parts": [{"text": prompt}]}]},
-    )
+    candidates = [model] + [m for m in GEMINI_FALLBACK_MODELS if m != model]
+    response = None
+    for candidate in candidates:
+        response = client.post(
+            f"{GEMINI_BASE}/models/{candidate}:generateContent",
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+            json={"contents": [{"parts": [{"text": prompt}]}]},
+        )
+        if response.status_code != 404:
+            break
     _raise_for_status(response, "Gemini")
     data = response.json()
     try:

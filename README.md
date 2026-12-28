@@ -72,13 +72,13 @@ description: Gather, prioritise, summarise.
 steps:
   - id: gather
     name: Gather today's focus areas
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: focus_areas
     prompt: |
       List five focus areas for a busy founder today, one line each.
   - id: briefing
     name: Write the briefing
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: briefing
     prompt: |
       Write a morning briefing under 180 words from these focus areas:
@@ -95,7 +95,7 @@ Ready-to-fork templates:
 
 | `model:` value | Provider | Secret needed |
 |---|---|---|
-| `gemini-2.0-flash` (default) | Google Gemini free tier | `GEMINI_API_KEY` |
+| `gemini-3.5-flash-lite` (default) | Google Gemini free tier | `GEMINI_API_KEY` |
 | `openrouter:meta-llama/llama-3.3-70b-instruct:free` | OpenRouter free models | `OPENROUTER_API_KEY` |
 | `groq:llama-3.3-70b-versatile` | Groq free tier | `GROQ_API_KEY` |
 

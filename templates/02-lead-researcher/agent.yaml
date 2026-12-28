@@ -3,7 +3,7 @@ description: Research a business niche, find pain points, and draft outreach ang
 steps:
   - id: niche
     name: Profile the niche
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: niche_profile
     prompt: |
       Profile small dental clinics as potential website clients: typical
@@ -11,7 +11,7 @@ steps:
       lack. Keep it factual and concise.
   - id: pains
     name: Identify pain points
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: pain_points
     prompt: |
       Based on this niche profile, list the five most painful, expensive
@@ -20,7 +20,7 @@ steps:
       {{niche_profile}}
   - id: angles
     name: Draft outreach angles
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: outreach_angles
     prompt: |
       For each pain point below, draft one respectful, non-spammy outreach
@@ -30,7 +30,7 @@ steps:
       {{pain_points}}
   - id: plan
     name: Build a 7-day action plan
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
     output_key: action_plan
     prompt: |
       Turn these outreach angles into a realistic 7-day action plan for a
