@@ -25,7 +25,7 @@ function corsHeaders(env, request) {
 function json(env, request, status, body) {
   return new Response(JSON.stringify(body, null, 2), {
     status,
-    headers: { "Content-Type": "application/json", ...corsHeaders(env, request) },
+    headers: { "Content-Type": "application/json", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store", ...corsHeaders(env, request) },
   });
 }
 
@@ -79,6 +79,9 @@ export default {
     let payload = {};
     try {
       const text = await request.text();
+      if (text.length > 4096) {
+        return json(env, request, 413, { ok: false, error: "Request body too large." });
+      }
       if (text.trim()) payload = JSON.parse(text);
     } catch {
       return json(env, request, 400, { ok: false, error: "Request body must be valid JSON." });
@@ -87,11 +90,16 @@ export default {
     const owner = env.GITHUB_OWNER || "moinul-dev";
     const repo = env.GITHUB_REPO || "chronoagent";
     const clientPayload = {};
-    if (typeof payload.config === "string" && payload.config) clientPayload.config = payload.config;
-    if (typeof payload.run_id === "string" && payload.run_id) clientPayload.run_id = payload.run_id;
-    if (typeof payload.resume_run_id === "string" && payload.resume_run_id) {
-      clientPayload.resume_run_id = payload.resume_run_id;
+    const safe = (v, re) => typeof v === "string" && v.length <= 200 && re.test(v) ? v : null;
+    const config = safe(payload.config, /^[\w.\/-]+\.ya?ml$/);
+    const runId = safe(payload.run_id, /^[\w.-]+$/);
+    const resumeId = safe(payload.resume_run_id, /^[\w.-]+$/);
+    if ((payload.config && !config) || (payload.run_id && !runId) || (payload.resume_run_id && !resumeId)) {
+      return json(env, request, 400, { ok: false, error: "Invalid config or run id format." });
     }
+    if (config) clientPayload.config = config;
+    if (runId) clientPayload.run_id = runId;
+    if (resumeId) clientPayload.resume_run_id = resumeId;
 
     const githubResponse = await fetch(
       `https://api.github.com/repos/${owner}/${repo}/dispatches`,
