@@ -1,0 +1,82 @@
+name: Run ChronoAgent
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Agent config to run"
+        required: false
+        default: "agent.yaml"
+      resume_run_id:
+        description: "Resume an existing run id (leave empty for a fresh run)"
+        required: false
+        default: ""
+  repository_dispatch:
+    types: [run-agent]
+  schedule:
+    # Daily at 02:00 UTC (08:00 in Dhaka).
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chronoagent-run
+  cancel-in-progress: false
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository (full history for the state ledger)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Configure git identity for ledger commits
+        run: |
+          git config user.name "ChronoAgent"
+          git config user.email "chronoagent@users.noreply.github.com"
+
+      - name: Fetch the state-ledger branch if it exists
+        run: git fetch origin state-ledger:state-ledger || echo "No state-ledger branch yet; the engine will create it."
+
+      - name: Run the agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INPUT_CONFIG: ${{ github.event.inputs.config }}
+          INPUT_RESUME: ${{ github.event.inputs.resume_run_id }}
+          PAYLOAD_CONFIG: ${{ github.event.client_payload.config }}
+          PAYLOAD_RESUME: ${{ github.event.client_payload.resume_run_id }}
+          PAYLOAD_RUN_ID: ${{ github.event.client_payload.run_id }}
+        run: |
+          CONFIG="${INPUT_CONFIG:-${PAYLOAD_CONFIG:-agent.yaml}}"
+          RESUME="${INPUT_RESUME:-$PAYLOAD_RESUME}"
+          ARGS=(--config "$CONFIG" --push)
+          if [ -n "$RESUME" ]; then
+            ARGS+=(--resume "$RESUME")
+          elif [ -n "$PAYLOAD_RUN_ID" ]; then
+            ARGS+=(--run-id "$PAYLOAD_RUN_ID")
+          fi
+          echo "Running: python -m core.engine ${ARGS[*]}"
+          python -m core.engine "${ARGS[@]}"
+
+      - name: Push the state-ledger branch back to GitHub
+        if: always()
+        run: |
+          if git rev-parse --verify --quiet refs/heads/state-ledger >/dev/null; then
+            git push origin state-ledger:state-ledger
+          else
+            echo "No state-ledger branch was created."
+          fi
