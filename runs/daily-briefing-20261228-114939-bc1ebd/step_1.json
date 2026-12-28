@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 0.119,
+  "error": "LLMError: Gemini request failed (HTTP 404): {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\",\n    \"status\": \"NOT_FOUND\"\n  }\n}",
+  "finished_at": "2026-12-28T11:49:39.782629+00:00",
+  "input": "List the five most important focus areas for an indie software maker\nbuilding AI products today. Be specific and practical. One line each.\n",
+  "model": "gemini-2.0-flash",
+  "name": "Gather today's focus areas",
+  "output": null,
+  "output_key": "focus_areas",
+  "resumed": false,
+  "run_id": "daily-briefing-20261228-114939-bc1ebd",
+  "started_at": "2026-12-28T11:49:39.663130+00:00",
+  "status": "failed",
+  "step_id": "gather",
+  "step_number": 1
+}
