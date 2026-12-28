@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 4.477,
+  "error": null,
+  "finished_at": "2026-12-28T12:12:49.332601+00:00",
+  "input": "Here are today's focus areas:\n\n1. **Solve a narrow, painful workflow** rather than building generic wrappers, targeting a specific niche where users already spend money to save time.\n2. **Design for deterministic UX** by combining probabilistic LLM outputs with strict programmatic guardrails, validation, and graceful fallbacks.\n3. **Optimize for latency ruthlessly** by aggressively caching responses, leveraging streaming tokens, and using smaller models (like GPT-4o-mini or fine-tuned open-source) wherever possible.\n4. **Build a usage-aligned pricing model**—such as credit packs or tiered consumption—to protect your margins against unpredictable API cost fluctuations.\n5. **Establish a distribution loop** within existing developer or creator communities (like Product Hunt, GitHub, or X) by sharing your building journey and open-sourcing small components.\n\nRank them by impact versus effort. For the top item, write one\nconcrete first action that takes under 30 minutes.\n",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Prioritise the focus areas",
+  "output": "Here is the ranking of the focus areas from highest to lowest impact relative to effort:\n\n1. **Solve a narrow, painful workflow** (Highest Impact / Lowest Effort to validate)\n2. **Establish a distribution loop** (High Impact / Medium Effort)\n3. **Optimize for latency ruthlessly** (Medium Impact / Medium Effort)\n4. **Design for deterministic UX** (High Impact / High Effort)\n5. **Build a usage-aligned pricing model** (Medium Impact / High Effort — *premature if you haven't validated the workflow yet*)\n\n---\n\n### Top Item: Solve a narrow, painful workflow\n\n#### Concrete first action (< 30 minutes):\n**Write a \"Mom Test\" validation post and drop it into 3 targeted communities.**\n\n1. **Draft the post (10 mins):** State a hyper-specific, expensive/time-consuming manual problem you've observed (e.g., *\"Manually formatting client PDF invoices into our CRM takes my team 4 hours a week\"*), and ask: *\"Is this actually a top-3 pain point for you right now, or are you already using a tool to fix it?\"* Do not pitch a solution; fish for the pain.\n2. **Post it (5 mins):** Share it in one Slack/Discord group, one subreddit, and on X where your exact niche hangs out.\n3. **Set a hard rule (15 mins):** If you don't get at least 3 direct replies saying *\"Yes, and I'd pay $X to solve it today,\"* scrap the workflow idea and pick a different niche before writing a single line of code.",
+  "output_key": "priorities",
+  "resumed": false,
+  "run_id": "daily-briefing-20261228-121241-027118",
+  "started_at": "2026-12-28T12:12:44.855501+00:00",
+  "status": "success",
+  "step_id": "prioritise",
+  "step_number": 2
+}
