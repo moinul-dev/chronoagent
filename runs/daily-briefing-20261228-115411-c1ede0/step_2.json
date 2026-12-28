@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 2.36,
+  "error": null,
+  "finished_at": "2026-12-28T11:54:21.995271+00:00",
+  "input": "Here are today's focus areas:\n\n1. **Obsess over a painfully specific niche problem** instead of building broad AI wrappers that face immediate competition from OpenAI.\n2. **Build a rock-solid feedback loop** that captures user corrections and failed outputs to continuously fine-tune prompts, RAG, or models.\n3. **Master cost and latency optimization** by aggressively caching responses, using smaller open-source models, and routing simple queries away from expensive LLMs.\n4. **Design for deterministic UX reliability** by building robust fallback mechanisms, loading states, and output parsers around inherently non-deterministic AI.\n5. **Establish organic distribution through building in public** by sharing your failures, prompt engineering tricks, and workflow automation demos on X/LinkedIn.\n\nRank them by impact versus effort. For the top item, write one\nconcrete first action that takes under 30 minutes.\n",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Prioritise the focus areas",
+  "output": "Here is the ranking of the five focus areas by **Impact vs. Effort** (from highest return-on-effort to lowest):\n\n1. **#1: Obsess over a painfully specific niche problem** (Highest ROI: Eliminates mass competition instantly; high impact, manageable effort if you know an industry.)\n2. **#3: Master cost and latency optimization** (High ROI: Directly impacts margins and user experience; usually just requires implementing standard tools like Redis or LiteLLM.)\n3. **#2: Build a rock-solid feedback loop** (Medium-High ROI: Critical for retention, but requires an existing user base to generate meaningful data.)\n4. **#4: Design for deterministic UX reliability** (Medium ROI: Essential for production, but largely engineering overhead that doesn't inherently drive acquisition.)\n5. **#5: Establish organic distribution through building in public** (Lowest ROI-to-Effort ratio for technical founders: Highly time-consuming, highly variable results, and creates zero moat.)\n\n---\n\n### Concrete First Action for #1 (Under 30 Minutes)\n\n**Run the \"Industry Pain-Point Audit\" to lock in your niche:**\n\n1. **Pick one hyper-specific industry** you understand well or have access to (e.g., *independent boutique hotel managers*, *patent lawyers filing biotech claims*, or *commercial HVAC estimators*). (5 mins)\n2. **Open Reddit, a specific Slack community, or a niche forum** where these professionals complain about their jobs. Search terms like \"I hate doing,\" \"tedious,\" \"waste so much time,\" or \"manual.\" (10 mins)\n3. **Identify one recurring, highly repetitive text- or data-based workflow** that takes at least 2 hours a day and requires a specific format. (10 mins)\n4. **Write down a one-sentence problem statement:** *\"Current software doesn't let [Persona] automatically turn [Painful Input] into [Exact Desired Output] without manual intervention.\"* (5 mins)",
+  "output_key": "priorities",
+  "resumed": false,
+  "run_id": "daily-briefing-20261228-115411-c1ede0",
+  "started_at": "2026-12-28T11:54:19.635556+00:00",
+  "status": "success",
+  "step_id": "prioritise",
+  "step_number": 2
+}
