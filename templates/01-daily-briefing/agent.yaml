@@ -1,0 +1,28 @@
+name: daily-briefing
+description: Morning briefing in three steps — gather, prioritise, summarise.
+steps:
+  - id: gather
+    name: Gather today's focus areas
+    model: gemini-2.0-flash
+    output_key: focus_areas
+    prompt: |
+      List five focus areas for a busy founder today, one line each.
+      Cover product, customers, marketing, money, and health.
+  - id: prioritise
+    name: Prioritise by impact
+    model: gemini-2.0-flash
+    output_key: priorities
+    prompt: |
+      Rank these focus areas by impact versus effort and explain the
+      ranking in one sentence per item:
+
+      {{focus_areas}}
+  - id: briefing
+    name: Write the briefing
+    model: gemini-2.0-flash
+    output_key: briefing
+    prompt: |
+      Write a friendly morning briefing under 180 words from these
+      priorities. End with one clear first action.
+
+      {{priorities}}

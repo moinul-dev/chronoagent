@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChronoAgent — $0 AI Agent Orchestrator on GitHub Actions</title>
+<meta name="description" content="ChronoAgent runs AI agents for $0/month on GitHub Actions with a Git-native state ledger. View live run traces, trigger agents, and fork your own.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%2338bdf8' stroke-width='8'/%3E%3Cpath d='M50 28v22l16 10' stroke='%23a78bfa' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#060816;--panel:rgba(17,22,45,.78);--panel2:rgba(24,30,60,.72);
+  --line:rgba(129,140,248,.22);--text:#eef2ff;--muted:#a5b4fc;--dim:#7c86b8;
+  --blue:#38bdf8;--purple:#a78bfa;--green:#34d399;--red:#fb7185;--amber:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(700px 420px at 12% -5%,rgba(56,189,248,.22),transparent 60%),
+  radial-gradient(760px 460px at 88% 0%,rgba(167,139,250,.24),transparent 60%),
+  radial-gradient(600px 500px at 50% 110%,rgba(59,130,246,.14),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(129,140,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(129,140,248,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo svg{filter:drop-shadow(0 0 10px rgba(56,189,248,.65))}
+.logo span{background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:650;font-size:14px;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:rgba(129,140,248,.55);transform:translateY(-1px);text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,#0284c7,#7c3aed);border-color:transparent;box-shadow:0 0 22px rgba(99,102,241,.45)}
+.btn.primary:hover{box-shadow:0 0 30px rgba(99,102,241,.65)}
+.hero{text-align:center;padding:44px 0 30px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;font-weight:650;background:var(--panel);margin-bottom:18px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.035em;font-weight:850}
+h1 .grad{background:linear-gradient(92deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(15px,2.2vw,18px);line-height:1.65;max-width:720px;margin:18px auto 0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:140px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--dim);font-size:12.5px;font-weight:650;text-transform:uppercase;letter-spacing:.06em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px;backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card h2{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.controls input{flex:1 1 260px;min-width:0;background:rgba(6,8,22,.75);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 14px;font-size:14.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.controls input:focus{outline:2px solid rgba(56,189,248,.55);border-color:transparent}
+#status{margin-top:14px;font-size:14px;color:var(--muted);min-height:20px}
+#status.error{color:var(--red)}
+.run{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;background:rgba(10,13,32,.55)}
+.run-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.run-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:14.5px;word-break:break-all}
+.run-meta{color:var(--dim);font-size:13px;margin-top:4px}
+.timeline{margin-top:16px;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--blue),var(--purple));opacity:.5;border-radius:2px}
+.step{position:relative;padding:0 0 18px}
+.step:last-child{padding-bottom:2px}
+.dot{position:absolute;left:-26px;top:3px;width:18px;height:18px;border-radius:50%;border:2px solid var(--bg);background:var(--dim)}
+.dot.success{background:var(--green);box-shadow:0 0 12px rgba(52,211,153,.7)}
+.dot.failed{background:var(--red);box-shadow:0 0 12px rgba(251,113,133,.7)}
+.dot.resumed{background:var(--amber);box-shadow:0 0 12px rgba(251,191,36,.7)}
+.step-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step-name{font-weight:750}
+.badge{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid}
+.badge.success{color:var(--green);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.1)}
+.badge.failed{color:var(--red);border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.1)}
+.badge.resumed{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.1)}
+.step-meta{color:var(--dim);font-size:12.5px;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+details{margin-top:10px;border:1px solid rgba(129,140,248,.16);border-radius:12px;background:rgba(6,8,22,.6)}
+summary{cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:700;color:var(--muted)}
+pre{padding:0 14px 14px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.6;color:#dbeafe;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:340px;overflow:auto}
+.empty{text-align:center;padding:34px 18px;color:var(--muted)}
+.empty b{color:var(--text);display:block;font-size:16px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.feature h3{font-size:16px;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.65}
+footer{text-align:center;color:var(--dim);font-size:13.5px;margin-top:44px;line-height:1.8}
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,4,12,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{background:#0d1230;border:1px solid rgba(129,140,248,.4);border-radius:20px;max-width:480px;width:100%;padding:26px;box-shadow:0 0 60px rgba(99,102,241,.35);max-height:92vh;overflow:auto}
+.modal h2{font-size:20px;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:14px;line-height:1.6}
+.modal label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
+.modal input{width:100%;background:rgba(6,8,22,.8);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 13px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.modal-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+#triggerResult{margin-top:16px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+@media(max-width:560px){.wrap{padding:0 14px 56px}.hero{padding-top:26px}.stat{min-width:calc(50% - 6px);flex:1}.controls .btn{flex:1;justify-content:center}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="8"/><path d="M50 28v22l16 10" stroke="#a78bfa" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+      <span>ChronoAgent</span>
+    </div>
+    <nav class="nav">
+      <a class="btn" href="https://github.com/moinul-dev/chronoagent" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://moinulstudio.xyz" target="_blank" rel="noopener">Moinul Studio</a>
+      <button class="btn primary" id="openTrigger" type="button">▶ Trigger Agent</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="pill">$0/month · GitHub Actions · Git-native state ledger</div>
+    <h1>AI agents that run<br><span class="grad">for exactly $0.</span></h1>
+    <p class="sub">ChronoAgent orchestrates multi-step AI agents entirely on GitHub Actions. Every step is committed to a <b>state-ledger</b> orphan branch — so a rate limit or a crashed runner never loses progress. Resume picks up exactly where it stopped.</p>
+    <div class="stats">
+      <div class="stat"><b>$0/mo</b><span>Infra cost</span></div>
+      <div class="stat"><b>2 deps</b><span>pyyaml + httpx</span></div>
+      <div class="stat"><b>0 servers</b><span>No Docker / DB</span></div>
+      <div class="stat"><b>Git</b><span>Is the database</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Run trace viewer">
+    <h2>Live run traces</h2>
+    <p>Reading <code>runs/&lt;run_id&gt;/step_&lt;n&gt;.json</code> from the <code>state-ledger</code> branch. Forked ChronoAgent? Point this viewer at your own repo:</p>
+    <div class="controls">
+      <input id="repoInput" value="moinul-dev/chronoagent" aria-label="GitHub repository owner/name" spellcheck="false">
+      <button class="btn primary" id="loadRuns" type="button">Load runs</button>
+      <button class="btn" id="refreshRuns" type="button">↻ Refresh</button>
+    </div>
+    <div id="status" role="status">Loading traces…</div>
+    <div id="runs"></div>
+  </section>
+
+  <section class="grid">
+    <div class="feature"><h3>⏱ Resume, never restart</h3><p>State is committed after every step. Hit a Gemini 429 at step 9 of 10? Resume runs only step 10 — no quota re-spent, no work lost.</p></div>
+    <div class="feature"><h3>🌿 Orphan-branch ledger</h3><p>Traces live on <code>state-ledger</code>, fully separate from <code>main</code>. Your code history stays clean; your run history is versioned forever.</p></div>
+    <div class="feature"><h3>⚡ Webhook gateway</h3><p>A free Cloudflare Worker at <code>api.moinulstudio.xyz</code> turns any HTTP POST into a GitHub Actions agent run.</p></div>
+  </section>
+
+  <footer>
+    Built by <a href="https://moinulstudio.xyz" target="_blank" rel="noopener">Moinul Studio</a> ·
+    <a href="https://github.com/moinul-dev/chronoagent" target="_blank" rel="noopener">github.com/moinul-dev/chronoagent</a> ·
+    MIT License<br>
+    Want ChronoAgent set up for your business? <a href="mailto:hello@moinulstudio.xyz">hello@moinulstudio.xyz</a>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="triggerModal" role="dialog" aria-modal="true" aria-labelledby="triggerTitle">
+  <div class="modal">
+    <h2 id="triggerTitle">Trigger Agent</h2>
+    <p>Sends <code>POST https://api.moinulstudio.xyz/trigger</code>, which fires a GitHub <code>repository_dispatch</code> run. Leave fields empty for a fresh run of <code>agent.yaml</code>.</p>
+    <label for="triggerConfig">Config path</label>
+    <input id="triggerConfig" value="agent.yaml" spellcheck="false">
+    <label for="triggerResume">Resume run id (optional)</label>
+    <input id="triggerResume" placeholder="daily-briefing-20261228-020000-abc123" spellcheck="false">
+    <label for="triggerToken">Bearer token (only if WEBHOOK_SECRET is set)</label>
+    <input id="triggerToken" type="password" placeholder="••••••••" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn primary" id="sendTrigger" type="button">Trigger run</button>
+      <button class="btn" id="closeTrigger" type="button">Cancel</button>
+    </div>
+    <div id="triggerResult" role="status"></div>
+  </div>
+</div>
+
+<script>
+const API_BASE = "https://api.moinulstudio.xyz";
+const statusEl = document.getElementById("status");
+const runsEl = document.getElementById("runs");
+const repoInput = document.getElementById("repoInput");
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmtTime(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return isNaN(d) ? iso : d.toLocaleString(undefined, {dateStyle:"medium", timeStyle:"short"});
+}
+function badgeFor(step) {
+  if (step.status === "failed") return ["failed", "Failed"];
+  if (step.resumed) return ["resumed", "Resumed"];
+  return ["success", "Success"];
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, {headers: {"Accept": "application/vnd.github+json"}});
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("GitHub API HTTP " + res.status + (res.status === 403 ? " (rate limit — try again in a few minutes)" : ""));
+  return res.json();
+}
+
+async function loadRuns() {
+  const repo = repoInput.value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    statusEl.textContent = "Enter a repo as owner/name, e.g. moinul-dev/chronoagent";
+    statusEl.className = "error";
+    return;
+  }
+  statusEl.className = "";
+  statusEl.textContent = "Loading traces from " + repo + " (state-ledger)…";
+  runsEl.innerHTML = "";
+  try {
+    const runDirs = await fetchJson("https://api.github.com/repos/" + repo + "/contents/runs?ref=state-ledger");
+    if (!runDirs || !runDirs.length) {
+      statusEl.textContent = "";
+      runsEl.innerHTML = '<div class="empty"><b>No runs yet on ' + esc(repo) + '</b>' +
+        'The state-ledger branch has no traces yet. Add a free GEMINI_API_KEY secret, ' +
+        'run the “Run ChronoAgent” workflow once, then refresh — your first trace will appear here.</div>';
+      return;
+    }
+    const dirs = runDirs.filter(e => e.type === "dir").map(e => e.name).sort().reverse().slice(0, 12);
+    let rendered = 0;
+    for (const runId of dirs) {
+      const files = await fetchJson("https://api.github.com/repos/" + repo + "/contents/runs/" + encodeURIComponent(runId) + "?ref=state-ledger");
+      if (!files) continue;
+      const stepFiles = files.filter(f => /^step_\d+\.json$/.test(f.name))
+        .sort((a, b) => parseInt(a.name.slice(5)) - parseInt(b.name.slice(5)));
+      const steps = [];
+      for (const file of stepFiles) {
+        const raw = await fetch(file.download_url);
+        if (raw.ok) steps.push(await raw.json());
+      }
+      if (!steps.length) continue;
+      rendered++;
+      const failed = steps.some(s => s.status === "failed");
+      const first = steps[0], last = steps[steps.length - 1];
+      const runEl = document.createElement("article");
+      runEl.className = "run";
+      runEl.innerHTML =
+        '<div class="run-head"><div><div class="run-id">' + esc(runId) + '</div>' +
+        '<div class="run-meta">' + esc(first.agent || "agent") + " · " + steps.length + " step(s) · started " + esc(fmtTime(first.started_at)) + "</div></div>" +
+        '<span class="badge ' + (failed ? "failed" : "success") + '">' + (failed ? "Failed" : "Success") + "</span></div>" +
+        '<div class="timeline">' + steps.map(step => {
+          const [cls, label] = badgeFor(step);
+          return '<div class="step"><span class="dot ' + cls + '"></span>' +
+            '<div class="step-head"><span class="step-name">' + esc(step.step_number) + ". " + esc(step.name || step.step_id) + '</span>' +
+            '<span class="badge ' + cls + '">' + label + "</span></div>" +
+            '<div class="step-meta">' + esc(step.model || "") + " · " + esc(fmtTime(step.started_at)) +
+            (step.duration_seconds != null ? " · " + esc(step.duration_seconds) + "s" : "") + "</div>" +
+            (step.input ? "<details><summary>Input prompt</summary><pre>" + esc(step.input) + "</pre></details>" : "") +
+            (step.output ? "<details open><summary>Output (" + esc(step.output_key || "") + ")</summary><pre>" + esc(step.output) + "</pre></details>" : "") +
+            (step.error ? "<details open><summary>Error</summary><pre>" + esc(step.error) + "</pre></details>" : "") +
+            "</div>";
+        }).join("") + "</div>";
+      runsEl.appendChild(runEl);
+      void last;
+    }
+    statusEl.textContent = rendered
+      ? "Showing " + rendered + " run(s) from " + repo + " · state-ledger branch · updated " + new Date().toLocaleTimeString()
+      : "No readable traces found in " + repo + " yet.";
+  } catch (err) {
+    statusEl.className = "error";
+    statusEl.textContent = "Could not load traces: " + err.message;
+  }
+}
+
+document.getElementById("loadRuns").addEventListener("click", loadRuns);
+document.getElementById("refreshRuns").addEventListener("click", loadRuns);
+repoInput.addEventListener("keydown", e => { if (e.key === "Enter") loadRuns(); });
+
+const modal = document.getElementById("triggerModal");
+document.getElementById("openTrigger").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("closeTrigger").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
+
+document.getElementById("sendTrigger").addEventListener("click", async () => {
+  const result = document.getElementById("triggerResult");
+  const payload = {};
+  const config = document.getElementById("triggerConfig").value.trim();
+  const resume = document.getElementById("triggerResume").value.trim();
+  const token = document.getElementById("triggerToken").value.trim();
+  if (config) payload.config = config;
+  if (resume) payload.resume_run_id = resume;
+  result.textContent = "Triggering…";
+  try {
+    const res = await fetch(API_BASE + "/trigger", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", ...(token ? {"Authorization": "Bearer " + token} : {})},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    result.textContent = (res.ok ? "✓ " : "✗ HTTP " + res.status + " — ") +
+      (data.message || data.error || "Unexpected response from the gateway.") +
+      (data.actions ? "\nWatch: " + data.actions : "");
+  } catch (err) {
+    result.textContent = "✗ Could not reach " + API_BASE + "/trigger (" + err.message + "). " +
+      "The Worker may not be deployed yet — you can always run the workflow manually from GitHub Actions.";
+  }
+});
+
+loadRuns();
+</script>
+</body>
+</html>

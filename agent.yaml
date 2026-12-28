@@ -1,0 +1,30 @@
+name: daily-briefing
+description: A three-step morning briefing agent that runs for $0 on GitHub Actions.
+steps:
+  - id: gather
+    name: Gather today's focus areas
+    model: gemini-2.0-flash
+    output_key: focus_areas
+    prompt: |
+      List the five most important focus areas for an indie software maker
+      building AI products today. Be specific and practical. One line each.
+  - id: prioritise
+    name: Prioritise the focus areas
+    model: gemini-2.0-flash
+    output_key: priorities
+    prompt: |
+      Here are today's focus areas:
+
+      {{focus_areas}}
+
+      Rank them by impact versus effort. For the top item, write one
+      concrete first action that takes under 30 minutes.
+  - id: briefing
+    name: Write the final briefing
+    model: gemini-2.0-flash
+    output_key: briefing
+    prompt: |
+      Turn these priorities into a short, motivating morning briefing
+      (under 200 words). End with the single most important action.
+
+      {{priorities}}

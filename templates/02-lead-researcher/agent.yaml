@@ -1,0 +1,39 @@
+name: lead-researcher
+description: Research a business niche, find pain points, and draft outreach angles.
+steps:
+  - id: niche
+    name: Profile the niche
+    model: gemini-2.0-flash
+    output_key: niche_profile
+    prompt: |
+      Profile small dental clinics as potential website clients: typical
+      size, how they get patients today, and what their websites usually
+      lack. Keep it factual and concise.
+  - id: pains
+    name: Identify pain points
+    model: gemini-2.0-flash
+    output_key: pain_points
+    prompt: |
+      Based on this niche profile, list the five most painful, expensive
+      problems these businesses face that a better website could solve:
+
+      {{niche_profile}}
+  - id: angles
+    name: Draft outreach angles
+    model: gemini-2.0-flash
+    output_key: outreach_angles
+    prompt: |
+      For each pain point below, draft one respectful, non-spammy outreach
+      angle a freelancer could use in a first email. No hype, no promises
+      that cannot be kept.
+
+      {{pain_points}}
+  - id: plan
+    name: Build a 7-day action plan
+    model: gemini-2.0-flash
+    output_key: action_plan
+    prompt: |
+      Turn these outreach angles into a realistic 7-day action plan for a
+      solo freelancer, with one main task per day:
+
+      {{outreach_angles}}

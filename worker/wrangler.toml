@@ -1,0 +1,14 @@
+name = "chronoagent-api"
+main = "index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+routes = [{ pattern = "api.moinulstudio.xyz", custom_domain = true }]
+
+# Non-secret configuration. GITHUB_TOKEN and WEBHOOK_SECRET are Worker
+# secrets — set them with `wrangler secret put GITHUB_TOKEN` and
+# `wrangler secret put WEBHOOK_SECRET`. Never commit their values.
+[vars]
+GITHUB_OWNER = "moinul-dev"
+GITHUB_REPO = "chronoagent"
+ALLOWED_ORIGIN = "https://chronoagent.moinulstudio.xyz"
