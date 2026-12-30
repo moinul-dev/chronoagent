@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 3.334,
+  "error": "LLMError: Gemini request failed (HTTP 503): {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}",
+  "finished_at": "2026-12-30T09:09:27.046154+00:00",
+  "input": "Here are today's focus areas:\n\n1. **Ruthless problem validation:** Solve a severe, daily pain point for a specific niche rather than building a generic wrapper around foundational models.\n2. **Deterministic reliability:** Implement rigorous guardrails, output parsers, and fallback models to ensure the AI behaves predictably and minimizes costly hallucinations.\n3. **Rapid feedback loops:** Ship a functional MVP in weeks, instrumenting detailed analytics to see exactly where users drop off or edit AI-generated outputs.\n4. **Transparent unit economics:** Continuously monitor token usage and API costs per user to ensure your pricing model maintains healthy margins as you scale.\n5. **Frictionless onboarding:** Get users to their first \"aha!\" moment with the AI in under 60 seconds by pre-populating data or requiring zero initial prompt engineering.\n\nRank them by impact versus effort. For the top item, write one\nconcrete first action that takes under 30 minutes.\n",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Prioritise the focus areas",
+  "output": null,
+  "output_key": "priorities",
+  "resumed": false,
+  "run_id": "daily-briefing-20261230-090921-c3083e",
+  "started_at": "2026-12-30T09:09:23.711925+00:00",
+  "status": "failed",
+  "step_id": "prioritise",
+  "step_number": 2
+}
