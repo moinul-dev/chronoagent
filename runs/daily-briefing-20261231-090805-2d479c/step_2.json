@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 1.865,
+  "error": null,
+  "finished_at": "2026-12-31T09:08:11.292784+00:00",
+  "input": "Here are today's focus areas:\n\n1. **Build a thin wrapper only if it solves a workflow bottleneck**, ensuring you own unique data or a proprietary UI flow rather than just routing API calls.\n2. **Implement aggressive cost and latency tracking** from day one by caching frequent queries, using smaller fine-tuned models for routing, and setting strict token budgets per user.\n3. **Design for graceful degradation and failure**, showing clear UI states when the LLM hallucinates, times out, or the provider goes down.\n4. **Solve a hyper-specific niche problem completely** rather than building a generalized AI assistant, so you can easily target and acquire your first 100 paying customers.\n5. **Establish a human-in-the-loop feedback loop** that captures user corrections and edits to automatically build a proprietary dataset for future fine-tuning.\n\nRank them by impact versus effort. For the top item, write one\nconcrete first action that takes under 30 minutes.\n",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Prioritise the focus areas",
+  "output": "Here is the ranking of the focus areas from highest to lowest impact versus effort:\n\n1. **#4: Solve a hyper-specific niche problem completely** (Highest Impact / Lowest Effort)\n   * *Why:* It eliminates existential risk. Without a precise target, marketing, pricing, and product scoping become moving targets. It requires zero code, just strategic definition.\n2. **#1: Build a thin wrapper only if it solves a workflow bottleneck** (High Impact / Medium Effort)\n   * *Why:* Prevents wasted engineering cycles on undifferentiated plumbing, forcing you to focus on defensibility (UX/data) early.\n3. **#5: Establish a human-in-the-loop feedback loop** (High Impact / High Effort)\n   * *Why:* Essential for long-term moats, but requires complex database schema and UI plumbing to capture corrections seamlessly.\n4. **#2: Implement aggressive cost and latency tracking** (Medium Impact / Medium Effort)\n   * *Why:* Crucial for unit economics, but premature optimization if you don't have users hammering the system yet.\n5. **#3: Design for graceful degradation and failure** (Medium Impact / High Effort)\n   * *Why:* Important for polish and enterprise trust, but edge-case UX can be iterated on *after* proving core value to early adopters.\n\n***\n\n### Top Item Action Item (< 30 minutes)\n**For #4 (Solve a hyper-specific niche problem completely):**\n\n**Write a \"One-Sentence Killer Pitch & ICP Definition\" document:** \nWrite down the exact job title of your first 100 paying customers, the manual tool they currently use to do a specific painful task (e.g., \"Junior tax accountants manually cross-referencing IRS PDFs\"), and the exact moment your product takes that task from 45 minutes down to 30 seconds. If you cannot name the exact title and the specific tool they are leaving behind, narrow the niche further until you can.",
+  "output_key": "priorities",
+  "resumed": false,
+  "run_id": "daily-briefing-20261231-090805-2d479c",
+  "started_at": "2026-12-31T09:08:09.428004+00:00",
+  "status": "success",
+  "step_id": "prioritise",
+  "step_number": 2
+}
