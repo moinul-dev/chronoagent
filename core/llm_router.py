@@ -32,8 +32,10 @@ OPENROUTER_BASE = "https://openrouter.ai/api/v1"
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
-# If Google retires a model (HTTP 404), walk this chain instead of failing.
+# If Google retires a model (HTTP 404) or a model is overloaded
+# (HTTP 500/502/503/504, "high demand"), walk this chain instead of failing.
 GEMINI_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-3.1-flash-lite")
+GEMINI_FALLBACK_STATUSES = (404, 500, 502, 503, 504)
 TIMEOUT_SECONDS = 120.0
 
 
@@ -112,7 +114,7 @@ def _call_gemini(model: str, prompt: str, api_key: str,
             headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
             json={"contents": [{"parts": [{"text": prompt}]}]},
         )
-        if response.status_code != 404:
+        if response.status_code not in GEMINI_FALLBACK_STATUSES:
             break
     _raise_for_status(response, "Gemini")
     data = response.json()
