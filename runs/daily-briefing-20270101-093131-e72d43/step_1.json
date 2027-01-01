@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 1.94,
+  "error": "LLMError: Gemini request failed (HTTP 503): {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}",
+  "finished_at": "2027-01-01T09:31:33.287117+00:00",
+  "input": "List the five most important focus areas for an indie software maker\nbuilding AI products today. Be specific and practical. One line each.\n",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Gather today's focus areas",
+  "output": null,
+  "output_key": "focus_areas",
+  "resumed": false,
+  "run_id": "daily-briefing-20270101-093131-e72d43",
+  "started_at": "2027-01-01T09:31:31.346985+00:00",
+  "status": "failed",
+  "step_id": "gather",
+  "step_number": 1
+}
