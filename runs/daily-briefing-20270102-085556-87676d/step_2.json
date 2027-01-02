@@ -1,0 +1,17 @@
+{
+  "agent": "daily-briefing",
+  "duration_seconds": 1.418,
+  "error": null,
+  "finished_at": "2027-01-02T08:56:00.111993+00:00",
+  "input": "Here are today's focus areas:\n\n1. **Niche down to a razor-sharp workflow problem** where general-purpose models like ChatGPT fail due to lack of context or domain specificity.\n2. **Build a rock-solid UI wrapper around deterministic backend logic** because users pay for seamless workflows, not raw LLM prompt boxes.\n3. **Master prompt chaining and guardrails** to drastically reduce hallucinations and control API costs before scaling.\n4. **Implement usage-based pricing or strict token limits** to protect your margins from power users abusing heavy AI models.\n5. **Ship and iterate weekly based on direct user feedback** in public communities, as AI tooling and wrapper APIs shift too fast for long roadmaps.\n\nRank them by impact versus effort. For the top item, write one\nconcrete first action that takes under 30 minutes.\n",
+  "model": "gemini-3.5-flash-lite",
+  "name": "Prioritise the focus areas",
+  "output": "Here is the ranking from **highest impact vs. lowest effort** to **lowest impact vs. highest effort**:\n\n1. **Rank 1: Niche down to a razor-sharp workflow problem** (High Impact, Low Effort to conceptualize; unlocks everything else).\n2. **Rank 2: Build a rock-solid UI wrapper around deterministic backend logic** (High Impact, Medium Effort).\n3. **Rank 3: Master prompt chaining and guardrails** (Medium Impact, Medium Effort).\n4. **Rank 5: Ship and iterate weekly based on direct user feedback** (High Impact, High Effort/Time-consuming).\n5. **Rank 4: Implement usage-based pricing or strict token limits** (Low-to-Medium Impact early on, High Effort technically—premature optimization if you don't have users yet).\n\n---\n\n### The #1 Ranked Item: Niche down to a razor-sharp workflow problem\n\n#### Concrete First Action (Under 30 Minutes):\n**Write a \"Day-in-the-Life\" Frustration Log.** \nPick one specific industry or professional role you know well (e.g., residential real estate agents, freelance podcast editors, boutique law firm paralegals). Spend 25 minutes writing out the exact, tedious multi-step administrative task they do every week that involves gathering data from one place, transforming it, and pasting it into another. *Constraint: If the task can be solved by a standard ChatGPT prompt in 10 seconds, throw it out and pick a narrower one that requires private context or multi-app integration.*",
+  "output_key": "priorities",
+  "resumed": false,
+  "run_id": "daily-briefing-20270102-085556-87676d",
+  "started_at": "2027-01-02T08:55:58.693915+00:00",
+  "status": "success",
+  "step_id": "prioritise",
+  "step_number": 2
+}
